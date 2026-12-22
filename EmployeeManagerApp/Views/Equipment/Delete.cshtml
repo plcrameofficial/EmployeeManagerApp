@@ -1,43 +1,25 @@
 ﻿@model EmployeeManagerApp.Models.Equipment
 
 @{
-    ViewData["Title"] = "Edit Equipment";
+    ViewData["Title"] = "Delete Equipment";
 }
 
-<h1 class="h3 mb-3">Edit Equipment</h1>
+<h1 class="h3 mb-3">Delete Equipment</h1>
+<h5 class="text-danger mb-3">Are you sure you want to delete this item?</h5>
 
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Edit" method="post">
-            <input type="hidden" asp-for="Id" />
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ItemName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ItemName)</dd>
 
-            <div class="mb-3">
-                <label asp-for="ItemName" class="form-label"></label>
-                <input asp-for="ItemName" class="form-control" />
-                <span asp-validation-for="ItemName" class="text-danger"></span>
-            </div>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Category)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Category)</dd>
 
-            <div class="mb-3">
-                <label asp-for="Category" class="form-label"></label>
-                <input asp-for="Category" class="form-control" />
-                <span asp-validation-for="Category" class="text-danger"></span>
-            </div>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Price)</dd>
+</dl>
 
-            <div class="mb-3">
-                <label asp-for="Price" class="form-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
-        </form>
-    </div>
-</div>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
